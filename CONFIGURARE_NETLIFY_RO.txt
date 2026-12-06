@@ -1,0 +1,26 @@
+KORVEXION TOOLS V1.8 — CONFIGURARE PAYPAL SANDBOX
+
+IMPORTANT
+- Această versiune acceptă DOAR plăți Sandbox (de test). Nu poate procesa plăți reale.
+- Nu publica și nu trimite nimănui PAYPAL_CLIENT_SECRET sau PREMIUM_SIGNING_SECRET.
+- Nu introduce secrete în index.html, GitHub sau în chat.
+
+1. În Netlify, deschide site-ul KORVEXION TOOLS.
+2. Intră la Site configuration / Environment variables (sau Environment variables din meniul proiectului).
+3. Adaugă următoarele variabile pentru deploy:
+
+PAYPAL_CLIENT_ID = Client ID din aplicația PayPal Developer Sandbox
+PAYPAL_CLIENT_SECRET = Secret din aceeași aplicație Sandbox
+PAYPAL_ENV = sandbox
+PREMIUM_SIGNING_SECRET = un secret aleatoriu lung, de minimum 32 de caractere
+
+4. Salvează variabilele și declanșează un nou deploy (Deploys > Trigger deploy > Deploy site).
+5. Deschide aplicația publicată. În cardul Premium ar trebui să apară butonul PayPal Sandbox.
+6. Pentru test, folosește un cont PayPal Sandbox Personal ca utilizator-cumpărător și contul Sandbox Business pentru comerciant. Nu folosi contul PayPal real și nu folosi un card real.
+7. După test, verifică în Sandbox că tranzacția apare COMPLETED și că aplicația activează Premium.
+
+SECURITATE ȘI LIMITĂRI
+- Client ID poate fi folosit în browser; Client Secret și cheia de semnare rămân doar în variabilele Netlify.
+- Confirmarea plății se face pe server prin PayPal Orders API; simpla redirecționare sau apăsarea butonului nu activează Premium.
+- Licența semnată este păstrată local în browserul/dispozitivul pe care s-a făcut cumpărarea. Dacă utilizatorul șterge datele browserului sau schimbă dispozitivul, licența nu se recuperează automat în această versiune. Înainte de vânzări reale, trebuie adăugat un sistem de recuperare a licenței.
+- Nu activa PAYPAL_ENV=live. Funcțiile server-side resping orice mod diferit de sandbox în această versiune.
